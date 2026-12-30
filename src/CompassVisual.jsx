@@ -1,41 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import p5 from 'p5';
 
-// Sample data. want and do are needed for a gap; leave out mind or do if unknown.
-const themes = [
-  {
-    name: 'Financial security',
-    scores: { want: 3, mind: 3, do: 1 },
-    line: "Your mind is on money. Your actions are only just beginning.",
-    said: {
-      'You want': 'Be more financially literate',
-      'On your mind': 'Financial advice, mutual funds and stocks',
-      'You did': 'Opened a new bank account to set aside money for travel',
-      'Also taking your time': 'Work till late, lots of takeout orders',
-    },
-  },
-  {
-    name: 'Lifestyle',
-    scores: { want: 2, mind: 2, do: 2 },
-    line: 'Here, what you want and what you do seem to move together.',
-    said: {
-      'You want': 'A better lifestyle',
-      'On your mind': 'Dance and food videos',
-      'You do': 'Workouts, spending time with family',
-    },
-  },
-  {
-    name: 'Travel',
-    scores: { want: 3, mind: null, do: 2 },
-    line: "You've taken a real step towards travel.",
-    said: {
-      'You want': 'To travel more',
-      'You did': 'Opened a new bank account to set aside money for travel',
-    },
-  },
-];
-
-export default function CompassVisual() {
+export default function CompassVisual({ themes }) {
   const holder = useRef(null);
   const sketchRef = useRef(null);
   const current = useRef(0);
